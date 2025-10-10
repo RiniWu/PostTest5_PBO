@@ -672,6 +672,47 @@ Awalnya, program akan menampilkan menu yang akan dipilih oleh pengguna. Di dalam
 
 <img width="366" height="191" alt="image" src="https://github.com/user-attachments/assets/969d1747-3bd1-4636-b14b-8c0f818738df" />
 
+---
+# PostTest5_PBO
+
+## Penjelasan Singkat Terkait Program
+Pada kali ini program dibuat untuk mempermudah pengelolaan data festival budaya. Dengan penerapan JDBC dan ORM sederhana yang dimana kita bisa menambah, melihat, mengubah, dan menghapus data secara langsung dan terhubung ke database MySQL lewat menu interaktif yang sederhana dan mudah dipakai.
+
+## Struktur Program
+Program ini dibagi menjadi 4 package utama dengan masing masing class dan kegunaanya tersendiri:
+
+<img width="466" height="484" alt="image" src="https://github.com/user-attachments/assets/5ac63bd5-4b0d-4850-9a68-27f298ba6fde" />
+
+1. **package Database**
+   
+   Di dalam package Database ini terdapat dua kelas penting, diantaranya:
+
+   - **databaseFestival** yang berfungsi sebagai pintu gerbang untuk menghubungkan program dengan MySQL. Kelas ini menyimpan kode koneksi JDBC, jadi setiap kali kita melakukan operasi CRUD, koneksi selalu diatur lewat kelas ini.
+  
+   - **tampilkanData** yang tugasnya khusus untuk menampilkan data dari tabel database. Kelas ini menggunakan Statement agar bisa membaca seluruh isi tabel, lalu mencetak hasilnya ke console dalam bentuk tabel yang rapi. Jadi, package ini bisa dibilang sebagai pusat koneksi dan tampilan data dari database.
+
+3. **package Model**
+
+   Di package Model terdapat kelas modelFestival.java. Kelas ini adalah representasi dari data festival dalam bentuk objek. Di dalamnya terdapat atribut seperti id, namaFestival, asal, tanggalPelaksanaan, dan jenisFestival. Dengan adanya model ini, setiap data festival bisa dibungkus dalam sebuah objek Java, sehingga lebih terstruktur dibandingkan langsung berurusan dengan baris tabel database. Bisa dibilang kelas ini adalah blueprint atau cetakan data festival yang dipakai sepanjang program.
+   
+4. **package Service**
+
+   Package Service berisi kelas serviceFestival.java yang menyediakan fungsi-fungsi CRUD dengan pendekatan ORM sederhana. Kelas ini berisi method seperti tambahFestival, getAllFestival, updateFestival, dan hapusFestival. Setiap method bertugas untuk menerjemahkan aksi pada objek modelFestival menjadi query SQL yang dikirim ke database melalui koneksi JDBC. Jadi, kelas service ini berperan sebagai jembatan yang menghubungkan antara objek data di Java dengan penyimpanan di MySQL, sehingga kita tidak perlu menulis query SQL manual di kelas utama.
+
+5. **package Main**
+
+   Package Main berisi kelas mainFestival.java yang merupakan titik awal atau program utama yang dijalankan. Kelas ini menampilkan menu interaktif di console, sehingga pengguna bisa memilih opsi untuk menambah, melihat, mengubah, atau menghapus data festival. Semua interaksi dengan user dilakukan melalui Scanner, dan dari sinilah kelas service maupun database dipanggil.
+
+6. **Libraries**
+
+   Di bagian Libraries, ada file mysql-connector-j-9.4.0.jar dan mysql-connector-java-8.0.30.jar. Keduanya adalah library JDBC yang memungkinkan Java untuk bisa berkomunikasi dengan database MySQL. Tanpa library ini, program tidak akan bisa terhubung ke database. Selain itu, proyek ini juga menggunakan JDK 24 (Default) sebagai mesin utama untuk menjalankan kode Java.
+
+---
+
+   
+
+
+
 
 
 
