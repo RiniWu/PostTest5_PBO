@@ -708,8 +708,149 @@ Program ini dibagi menjadi 4 package utama dengan masing masing class dan keguna
    Di bagian Libraries, ada file mysql-connector-j-9.4.0.jar dan mysql-connector-java-8.0.30.jar. Keduanya adalah library JDBC yang memungkinkan Java untuk bisa berkomunikasi dengan database MySQL. Tanpa library ini, program tidak akan bisa terhubung ke database. Selain itu, proyek ini juga menggunakan JDK 24 (Default) sebagai mesin utama untuk menjalankan kode Java.
 
 ---
+## Letak Penerapan JDBC
+**a. Membuka Koneksi ke database**
+```java
+// Database/databaseFestival.java
+Connection conn = DriverManager.getConnection(URL, USERNAME, PASSWORD);
+```
+Baris ini adalah bagian inti dari JDBC. DriverManager.getConnection(...) dipakai untuk membuka koneksi ke database MySQL dengan alamat (URL), username, dan password. Kalau berhasil, kita dapat objek Connection yang akan dipakai di seluruh aplikasi.
 
-   
+**b. Menjalankan query SQL (Statement)**
+```Java
+// Database/TampilkanData.java
+Statement stmt = conn.createStatement();
+ResultSet rs = stmt.executeQuery("SELECT * FROM festival");
+```
+Baris ini dipakai untuk Statement (bagian dari JDBC) untuk menjalankan query SQL. Hasil query (ResultSet) berisi semua data dari tabel festival, yang nantinya ditampilkan ke console.
+
+**c. Menjalankan query SQL dengan parameter**
+```
+// Service/serviceFestival.java
+String sql = "INSERT INTO festival (namaFestival, asal, tanggalPelaksanaan, jenisFestival) VALUES (?, ?, ?, ?)";
+PreparedStatement ps = conn.prepareStatement(sql);
+ps.setString(1, festival.getNamaFestival());
+ps.setString(2, festival.getAsal());
+ps.setString(3, festival.getTanggalPelaksanaan());
+ps.setString(4, festival.getJenisFestival());
+ps.executeUpdate();
+```
+Bagian ini juga JDBC, tapi menggunakan PreparedStatement supaya query lebih aman (terhindar dari SQL Injection) dan bisa pakai parameter. Setiap ps.setString(...) mengisi tanda tanya dalam query dengan nilai dari objek festival.
+
+---
+## Letak Penerapan ORM
+**a. Representasi data dalam bentuk objek**
+```java
+// Model/modelFestival.java
+public class modelFestival {
+    private int id;
+    private String namaFestival;
+    private String asal;
+    private String tanggalPelaksanaan;
+    private String jenisFestival;
+}
+```
+Kelas modelFestival ini adalah ORM sederhana. Setiap kolom di tabel festival dipetakan ke atribut di class (id, namaFestival, asal, dll). Jadi baris tabel = satu objek Java
+
+**b. Menyimpan objek ke database**
+```java
+// Service/serviceFestival.java
+public void tambahFestival(modelFestival festival) {
+    String sql = "INSERT INTO festival (namaFestival, asal, tanggalPelaksanaan, jenisFestival) VALUES (?, ?, ?, ?)";
+    PreparedStatement ps = conn.prepareStatement(sql);
+    ps.setString(1, festival.getNamaFestival());
+    ps.setString(2, festival.getAsal());
+    ps.setString(3, festival.getTanggalPelaksanaan());
+    ps.setString(4, festival.getJenisFestival());
+    ps.executeUpdate();
+}
+```
+Di method ini, objek festival (Java object) diterjemahkan ke query SQL INSERT. Jadi programmer cukup membuat objek baru, dan service inilah yang mengurus penyimpanannya ke database.
+
+**c. Membaca data dari database lalu mengubahnya jadi objek**
+```java
+// Service/serviceFestival.java
+while (rs.next()) {
+    list.add(new modelFestival(
+        rs.getInt("id"),
+        rs.getString("namaFestival"),
+        rs.getString("asal"),
+        rs.getString("tanggalPelaksanaan"),
+        rs.getString("jenisFestival")
+    ));
+}
+```
+Bagian ini membaca hasil query (ResultSet) lalu mengubah setiap baris menjadi objek modelFestival. Hasilnya ditampung dalam List<modelFestival>. Inilah inti dari ORM, data di tabel database diwakili oleh objek di Java.
+
+---
+## Alur Program
+
+**Menu Utama**
+
+<img width="373" height="160" alt="image" src="https://github.com/user-attachments/assets/747b344e-3a96-44e0-b4f0-1f3e5ffe65e6" />
+
+Awalnya, program akan menampilkan menu yang akan dipilih oleh pengguna. Di dalam tampilan menu utama berupa daftar pilihan tambah festival, tampilkan semua festival, update festival, hapus festival, atau keluar dari program. Pengguna diminta memasukkan angka sesuai pilihan menu, yang kemudian disimpan ke dalam variabel pilihan.
+
+**1. Tambah Festival**
+
+<img width="369" height="305" alt="image" src="https://github.com/user-attachments/assets/dc7d871c-f358-4f2c-b075-d618797f1b8b" />
+
+Gambar di atas menunjukkan bahwa saat program dijalankan di console. User dapat memilih menu Tambah Festival, lalu mengisi data festival seperti nama, asal, tanggal, dan jenis. Setelah semua data dimasukkan, program menyimpan ke database dan menampilkan pesan sukses “Data festival berhasil ditambahkan!” sebagai tanda bahwa input berhasil.
+
+---
+**2. Tampilkan semua Festival**
+
+<img width="877" height="399" alt="image" src="https://github.com/user-attachments/assets/0ba68960-f151-4b1a-bf9c-fb667bfe7bbc" />
+
+- Gambar di atas memperlihatkan tampilan program ketika pengguna memilih menu 2 (Tampilkan Semua Festival). Setelah dipilih, program membaca data dari database lalu menampilkannya dalam bentuk tabel rapi di console. Setiap baris berisi informasi festival, mulai dari ID, Nama Festival, Asal, Tanggal Pelaksanaan, hingga Jenis Festival.
+- Dari contoh yang terlihat, ada enam data festival yang sudah tersimpan, misalnya Festival Danau Sentarum, Festival Reog Ponorogo, hingga Festival Erau. Tampilan tabel ini memudahkan pengguna untuk melihat keseluruhan daftar festival yang ada di database dengan format yang teratur.
+
+***Tampilan dalam localhost***
+<img width="1169" height="305" alt="image" src="https://github.com/user-attachments/assets/3c6da522-2b2c-432f-848a-52c1205a0372" />
+
+***Tampilan dalam XAMPP***
+<img width="1292" height="319" alt="image" src="https://github.com/user-attachments/assets/ac0ba0ee-d09b-40f7-aba2-c9fbf15b2536" />
+
+---
+**3. Update Festival**
+<img width="390" height="320" alt="image" src="https://github.com/user-attachments/assets/a57c3861-8fb0-4a2c-ae1a-2e5ad56f5797" />
+
+- Gambar di atas memperlihatkan saat pengguna memilih menu 3 (Update Festival). Program meminta ID festival yang ingin diubah, lalu pengguna memasukkan ID 6. Setelah itu, pengguna mengisi data baru: nama festival tetap Festival Erau, asal tetap Kalimantan Timur, tetapi tanggal diubah menjadi 22 September 2025 dan jenis festival menjadi Seni Pertunjukan.
+- Setelah data baru dimasukkan, program memperbarui informasi tersebut di database dan menampilkan pesan sukses “Data festival berhasil diperbarui!” sebagai konfirmasi bahwa update sudah berhasil.
+
+***Tampilan dalam Localhost***
+<img width="1171" height="293" alt="image" src="https://github.com/user-attachments/assets/faf4c343-9194-494e-a221-816fe96a3dd7" />
+
+***Tampilan dalam XAMPP***
+<img width="1295" height="315" alt="image" src="https://github.com/user-attachments/assets/f31b45f5-880f-4e18-a260-322edc26e95e" />
+
+---
+**4. Hapus Festival**
+<img width="374" height="238" alt="image" src="https://github.com/user-attachments/assets/df743f80-e9c3-4176-9c2b-0a0199628975" />
+
+Gambar di atas menunjukkan saat pengguna memilih menu 4 (Hapus Festival). Program meminta pengguna untuk memasukkan ID festival yang ingin dihapus, dan di sini dimasukkan ID 4. Setelah itu, program menjalankan perintah hapus pada database untuk menghilangkan data dengan ID tersebut. Jika proses berhasil, muncul pesan konfirmasi “Data festival berhasil dihapus!” yang menandakan bahwa data sudah tidak ada lagi di dalam tabel festival.
+
+***Tampilan dalam Localhost***
+<img width="1170" height="252" alt="image" src="https://github.com/user-attachments/assets/b3954dcd-39cc-4363-b9b6-72b3268b5fd1" />
+
+***Tampilan dalam XAMPP***
+<img width="1292" height="289" alt="image" src="https://github.com/user-attachments/assets/5f87897d-257f-4352-ab06-bd22c2fc308c" />
+
+---
+**5. Keluar**
+<img width="478" height="195" alt="image" src="https://github.com/user-attachments/assets/507b71b0-c9fb-45b8-8b36-a1a766521659" />
+
+Gambar di atas menunjukkan saat pengguna memilih menu 5 (Keluar). Program menampilkan pesan perpisahan “Keluar dari program. Terimakasih ^-^” lalu berhenti berjalan dengan status BUILD SUCCESSFUL, menandakan program selesai tanpa error.
+
+---
+
+
+
+
+
+
+
+
 
 
 
