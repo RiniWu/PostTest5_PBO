@@ -806,38 +806,47 @@ Gambar di atas menunjukkan bahwa saat program dijalankan di console. User dapat 
 - Dari contoh yang terlihat, ada enam data festival yang sudah tersimpan, misalnya Festival Danau Sentarum, Festival Reog Ponorogo, hingga Festival Erau. Tampilan tabel ini memudahkan pengguna untuk melihat keseluruhan daftar festival yang ada di database dengan format yang teratur.
 
 ***Tampilan dalam localhost***
+
 <img width="1169" height="305" alt="image" src="https://github.com/user-attachments/assets/3c6da522-2b2c-432f-848a-52c1205a0372" />
 
 ***Tampilan dalam XAMPP***
+
 <img width="1292" height="319" alt="image" src="https://github.com/user-attachments/assets/ac0ba0ee-d09b-40f7-aba2-c9fbf15b2536" />
 
 ---
 **3. Update Festival**
+
 <img width="390" height="320" alt="image" src="https://github.com/user-attachments/assets/a57c3861-8fb0-4a2c-ae1a-2e5ad56f5797" />
 
 - Gambar di atas memperlihatkan saat pengguna memilih menu 3 (Update Festival). Program meminta ID festival yang ingin diubah, lalu pengguna memasukkan ID 6. Setelah itu, pengguna mengisi data baru: nama festival tetap Festival Erau, asal tetap Kalimantan Timur, tetapi tanggal diubah menjadi 22 September 2025 dan jenis festival menjadi Seni Pertunjukan.
 - Setelah data baru dimasukkan, program memperbarui informasi tersebut di database dan menampilkan pesan sukses “Data festival berhasil diperbarui!” sebagai konfirmasi bahwa update sudah berhasil.
 
 ***Tampilan dalam Localhost***
+
 <img width="1171" height="293" alt="image" src="https://github.com/user-attachments/assets/faf4c343-9194-494e-a221-816fe96a3dd7" />
 
 ***Tampilan dalam XAMPP***
+
 <img width="1295" height="315" alt="image" src="https://github.com/user-attachments/assets/f31b45f5-880f-4e18-a260-322edc26e95e" />
 
 ---
 **4. Hapus Festival**
+
 <img width="374" height="238" alt="image" src="https://github.com/user-attachments/assets/df743f80-e9c3-4176-9c2b-0a0199628975" />
 
 Gambar di atas menunjukkan saat pengguna memilih menu 4 (Hapus Festival). Program meminta pengguna untuk memasukkan ID festival yang ingin dihapus, dan di sini dimasukkan ID 4. Setelah itu, program menjalankan perintah hapus pada database untuk menghilangkan data dengan ID tersebut. Jika proses berhasil, muncul pesan konfirmasi “Data festival berhasil dihapus!” yang menandakan bahwa data sudah tidak ada lagi di dalam tabel festival.
 
 ***Tampilan dalam Localhost***
+
 <img width="1170" height="252" alt="image" src="https://github.com/user-attachments/assets/b3954dcd-39cc-4363-b9b6-72b3268b5fd1" />
 
 ***Tampilan dalam XAMPP***
+
 <img width="1292" height="289" alt="image" src="https://github.com/user-attachments/assets/5f87897d-257f-4352-ab06-bd22c2fc308c" />
 
 ---
 **5. Keluar**
+
 <img width="478" height="195" alt="image" src="https://github.com/user-attachments/assets/507b71b0-c9fb-45b8-8b36-a1a766521659" />
 
 Gambar di atas menunjukkan saat pengguna memilih menu 5 (Keluar). Program menampilkan pesan perpisahan “Keluar dari program. Terimakasih ^-^” lalu berhenti berjalan dengan status BUILD SUCCESSFUL, menandakan program selesai tanpa error.
